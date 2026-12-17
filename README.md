@@ -1,4 +1,4 @@
-# ev-charge-optimizer
+# EV-charging-scheduler
 
 Forecast tomorrow's electricity prices, then solve for the cheapest way to charge one or more EVs before they leave, using [Google OR-Tools](https://developers.google.com/optimization).
 
@@ -27,8 +27,8 @@ The forecast-driven plan gets **95.8% of the savings that are possible at all**.
 ## Install
 
 ```bash
-git clone https://github.com/Gaurav-chatterjee/ev-charge-optimizer.git
-cd ev-charge-optimizer
+git clone https://github.com/Gaurav-chatterjee/EV-charging-scheduler.git
+cd EV-charging-scheduler
 pip install -e ".[dev]"
 ```
 
