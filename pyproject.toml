@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evcharge"
+version = "0.1.0"
+description = "Forecast electricity prices and solve for the cheapest EV charging plan with OR-Tools."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Gaurav Chatterjee" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "ortools>=9.8",
+    "matplotlib>=3.7",
+]
+keywords = ["ev", "smart-charging", "optimization", "or-tools", "forecasting", "electricity-prices"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+evcharge = "evcharge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/evcharge/plot.py" = ["E402"]
